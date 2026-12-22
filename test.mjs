@@ -1,7 +1,9 @@
 // Local logic test: runs game/index.html script under a minimal DOM stub.
 import { readFileSync } from 'node:fs';
 const html = readFileSync(new URL('./game/index.html', import.meta.url), 'utf8');
-const script = html.match(/<script>([\s\S]*)<\/script>/)[1];
+const modules = ['state','audio','inventory','puzzles','hints']
+  .map(n => readFileSync(new URL(`./game/js/${n}.js`, import.meta.url), 'utf8')).join('\n');
+const script = modules + html.match(/<script>([\s\S]*)<\/script>/)[1];
 class El {
   constructor(tag='div'){ this.tagName=tag; this.children=[]; this.style={}; this.dataset={};
     this.classList={ _s:new Set(), add(c){this._s.add(c)}, remove(c){this._s.delete(c)}, contains(c){return this._s.has(c)} };

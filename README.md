@@ -39,3 +39,13 @@ node test.mjs  # local logic autotest (6 checks)
 ![Escaped](screenshots/4-escaped.png)
 
 MIT licensed. Original game, art, sounds and names.
+
+## Code layout
+
+- `game/index.html` — room scene (SVG), panels, boot wiring
+- `game/css/room.css` — room, panels, inventory, animation
+- `game/js/state.js` — shared state, message line, panels, lock counter
+- `game/js/audio.js` — synthesized sound effects (WebAudio, no audio files)
+- `game/js/inventory.js` — inventory slots, select-and-use items
+- `game/js/puzzles.js` — the three locks, room actions, win screen
+- `game/js/hints.js` — progressive hints, sound toggle

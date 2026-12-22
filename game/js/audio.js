@@ -1,0 +1,4 @@
+// The Clockmaker's Vault — synthesized sound effects (WebAudio, no audio files).
+"use strict";
+let AC=null; function beep(f,d=.12,type="sine",g=.15){if(!S.sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),v=AC.createGain();o.type=type;o.frequency.value=f;v.gain.setValueAtTime(g,AC.currentTime);v.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(v).connect(AC.destination);o.start();o.stop(AC.currentTime+d);}catch(e){}}
+const sfx={click:()=>beep(660,.06,"triangle",.08),key:()=>beep(880,.07,"square",.05),bad:()=>{beep(160,.25,"sawtooth",.1)},good:()=>{[523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,.22,"triangle",.14),i*110))},clunk:()=>beep(110,.3,"sine",.3),dial:()=>beep(440+Math.random()*220,.05,"square",.04)};

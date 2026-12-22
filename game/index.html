@@ -31,6 +31,30 @@ button:hover{background:#3d2f16}
 #winCard h2{font-size:36px}.stars{font-size:30px;color:#e6c87a;letter-spacing:8px}
 footer{padding:10px;color:#77808f;font-size:13px}
 kbd{background:#222a3a;border:1px solid #46506a;border-radius:4px;padding:1px 7px;font-family:monospace}
+
+body{background:radial-gradient(1200px 700px at 50% -10%,#1d2738,#0b0e14 65%)}
+h1{text-shadow:0 2px 14px #e6c87a55}
+#stage{box-shadow:0 24px 70px #000c,0 0 0 1px #8a6d2f33,inset 0 0 120px #0009}
+#stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,transparent 52%,rgba(0,0,0,.52) 100%);z-index:3}
+.panel{z-index:6}.card{animation:rise .35s ease both;background:linear-gradient(160deg,#2a3448,#141b28 70%);box-shadow:0 24px 70px #000,inset 0 1px 0 #ffe9b044}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes flicker{0%,100%{opacity:.85}42%{opacity:1}58%{opacity:.72}74%{opacity:.95}}
+@keyframes twinkle{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes drift{from{transform:translateY(0)}to{transform:translateY(-26px)}}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+@keyframes glowPulse{0%,100%{filter:drop-shadow(0 0 3px #e6c87a66)}50%{filter:drop-shadow(0 0 12px #e6c87acc)}}
+.lampGlow{animation:flicker 3.4s ease-in-out infinite}
+.star{animation:twinkle 2.6s ease-in-out infinite}
+.dust{animation:drift 9s ease-in-out infinite alternate}
+.gear{transform-origin:center;transform-box:fill-box;animation:spinSlow 46s linear infinite}
+.gearRev{transform-origin:center;transform-box:fill-box;animation:spinSlow 34s linear infinite reverse}
+.clockFace{animation:glowPulse 4s ease-in-out infinite}
+button{transition:all .15s}button:hover{transform:translateY(-1px);box-shadow:0 4px 14px #0008}
+.slot{transition:all .15s}.slot:hover{border-color:#e6c87a}
+.dial .face{box-shadow:0 8px 20px #000a,inset 0 2px 6px #fff8;transition:transform .15s}.dial .face:hover{transform:scale(1.05)}
+#padDisp{text-shadow:0 0 10px #7dff9a88;box-shadow:inset 0 0 18px #7dff9a22}
+.note{background:linear-gradient(165deg,#f7ecc9,#e8d5a4);box-shadow:0 16px 40px #000a}
+.hot{transition:filter .15s}
 </style></head><body>
 <header><div><h1>🕰 THE CLOCKMAKER'S VAULT</h1><div class="sub">One room. Three locks. The clocks stopped at the moment he vanished.</div></div>
 <div id="hud"><span class="pill">⏱ <span id="timer">00:00</span></span><span class="pill">🔓 Locks <span id="locks">0</span>/3</span><span class="pill">💡 Hints <span id="hints">0</span></span></div></header>
@@ -42,8 +66,15 @@ kbd{background:#222a3a;border:1px solid #46506a;border-radius:4px;padding:1px 7p
 <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a4023"/><stop offset="1" stop-color="#33220f"/></linearGradient>
 <radialGradient id="lamp" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe9b0" stop-opacity=".55"/><stop offset="1" stop-color="#ffe9b0" stop-opacity="0"/></radialGradient>
 <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6c87a"/><stop offset="1" stop-color="#8a6d2f"/></linearGradient>
+
+<radialGradient id="vign" cx=".5" cy=".42" r=".85"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></radialGradient>
+<linearGradient id="wood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a4023"/><stop offset=".5" stop-color="#6e4f2a"/><stop offset="1" stop-color="#4a3419"/></linearGradient>
+<linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a5768"/><stop offset=".5" stop-color="#39424f"/><stop offset="1" stop-color="#232b36"/></linearGradient>
+<radialGradient id="moonGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#dfe8ff" stop-opacity=".5"/><stop offset="1" stop-color="#dfe8ff" stop-opacity="0"/></radialGradient>
+<filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+<pattern id="planks" width="128" height="90" patternUnits="userSpaceOnUse"><rect width="128" height="90" fill="none"/><path d="M0 89H128M64 0V90" stroke="#241708" stroke-width="2" opacity=".35"/></pattern>
 </defs>
-<rect width="1280" height="540" fill="url(#wall)"/>
+<rect width="1280" height="540" fill="url(#wall)"/><rect width="1280" height="540" fill="url(#planks)"/>
 <g stroke="#3a2b18" stroke-width="2" opacity=".6"><path d="M0 90H1280M0 180H1280M0 270H1280M0 360H1280M0 450H1280"/></g>
 <rect y="540" width="1280" height="180" fill="url(#floor)"/>
 <g stroke="#241708" stroke-width="3"><path d="M120 720L420 540M420 720L600 540M760 720L760 540M1080 720L920 540"/></g>
@@ -51,10 +82,10 @@ kbd{background:#222a3a;border:1px solid #46506a;border-radius:4px;padding:1px 7p
 <!-- window with moon -->
 <g class="hot" data-act="window"><rect x="70" y="70" width="190" height="300" rx="90" fill="#16233d" stroke="#6b4e22" stroke-width="10"/>
 <circle cx="205" cy="140" r="30" fill="#f4ecd2"/><circle cx="192" cy="132" r="26" fill="#16233d"/>
-<g fill="#dfe8ff"><circle cx="110" cy="110" r="2.5"/><circle cx="140" cy="200" r="2"/><circle cx="100" cy="280" r="2.5"/><circle cx="225" cy="250" r="2"/><circle cx="170" cy="320" r="2"/></g>
+<circle cx="205" cy="140" r="78" fill="url(#moonGlow)"/><g fill="#dfe8ff" class="star"><circle cx="110" cy="110" r="2.5"/><circle cx="140" cy="200" r="2"/><circle cx="100" cy="280" r="2.5"/><circle cx="225" cy="250" r="2"/><circle cx="170" cy="320" r="2"/></g>
 <path d="M165 70V370M70 220H260" stroke="#6b4e22" stroke-width="7"/></g>
 <!-- big stopped clock : CLUE IN PLAIN SIGHT -->
-<g class="hot" data-act="clock"><circle cx="640" cy="185" r="118" fill="#f2e6c4" stroke="url(#brass)" stroke-width="16"/>
+<g class="hot clockFace" data-act="clock"><circle cx="640" cy="185" r="118" fill="#f2e6c4" stroke="url(#brass)" stroke-width="16"/>
 <g font-family="Georgia" font-size="30" fill="#3a2c12" text-anchor="middle" font-weight="bold">
 <text x="640" y="102">XII</text><text x="738" y="196">III</text><text x="640" y="292">VI</text><text x="542" y="196">IX</text></g>
 <g stroke="#3a2c12" stroke-width="5" stroke-linecap="round"><line x1="640" y1="185" x2="592" y2="128"/><line x1="640" y1="185" x2="712" y2="150"/></g>
@@ -68,18 +99,18 @@ kbd{background:#222a3a;border:1px solid #46506a;border-radius:4px;padding:1px 7p
 <g class="hot" data-act="shelf"><rect x="330" y="120" width="170" height="330" fill="#3d2a14" stroke="#241708" stroke-width="5"/>
 <g id="books"></g><rect x="330" y="228" width="170" height="9" fill="#241708"/><rect x="330" y="338" width="170" height="9" fill="#241708"/></g>
 <!-- desk + lamp + note -->
-<g><rect x="520" y="470" width="330" height="22" fill="#5a4023"/><rect x="545" y="492" width="20" height="110" fill="#3d2a14"/><rect x="805" y="492" width="20" height="110" fill="#3d2a14"/>
-<g class="hot" data-act="lamp"><path d="M575 470 L600 390 L625 470Z" fill="#2f6b4f"/><rect x="596" y="470" width="8" height="0"/><circle cx="600" cy="430" r="55" fill="url(#lamp)"/></g>
+<g><rect x="520" y="470" width="330" height="22" fill="url(#wood)"/><rect x="545" y="492" width="20" height="110" fill="#3d2a14"/><rect x="805" y="492" width="20" height="110" fill="#3d2a14"/>
+<g class="hot" data-act="lamp"><path d="M575 470 L600 390 L625 470Z" fill="#2f6b4f"/><rect x="596" y="470" width="8" height="0"/><circle class="lampGlow" cx="600" cy="430" r="72" fill="url(#lamp)"/></g>
 <g class="hot" data-act="note"><rect x="655" y="438" width="105" height="34" fill="#f2e6c4" transform="rotate(-4 707 455)"/><g stroke="#8a7a52" stroke-width="2"><path d="M668 448h78M668 458h60"/></g></g>
 <g class="hot" data-act="drawer"><rect x="700" y="500" width="130" height="52" fill="#4a3419" stroke="#241708" stroke-width="3"/><circle cx="765" cy="526" r="7" fill="url(#brass)"/></g></g>
 <!-- safe with keypad : LOCK 1 -->
-<g class="hot" data-act="safe"><rect x="90" y="440" width="210" height="185" rx="12" fill="#39424f" stroke="#141a22" stroke-width="6"/>
+<g class="hot" data-act="safe"><rect x="90" y="440" width="210" height="185" rx="12" fill="url(#steel)" stroke="#141a22" stroke-width="6"/>
 <rect x="112" y="462" width="166" height="141" rx="8" fill="#2b333f" stroke="#59657a" stroke-width="3"/>
 <circle cx="195" cy="520" r="34" fill="none" stroke="url(#brass)" stroke-width="9"/><g stroke="url(#brass)" stroke-width="7"><path d="M195 486v68M161 520h68"/></g>
 <rect x="238" y="470" width="30" height="52" rx="4" fill="#10160f"/><g fill="#7dff9a"><circle cx="246" cy="480" r="2.6"/><circle cx="256" cy="480" r="2.6"/><circle cx="246" cy="492" r="2.6"/><circle cx="256" cy="492" r="2.6"/><circle cx="246" cy="504" r="2.6"/><circle cx="256" cy="504" r="2.6"/></g>
 <text x="195" y="650" text-anchor="middle" font-size="16" fill="#cbbd93">KEYPAD SAFE</text></g>
 <!-- cabinet with dials : LOCK 2 -->
-<g class="hot" data-act="cabinet"><rect x="930" y="360" width="250" height="265" fill="#4a3419" stroke="#241708" stroke-width="6"/>
+<g class="hot" data-act="cabinet"><rect x="930" y="360" width="250" height="265" fill="url(#wood)" stroke="#241708" stroke-width="6"/>
 <path d="M1055 360V625" stroke="#241708" stroke-width="5"/>
 <g id="cabDials"></g>
 <text x="1055" y="650" text-anchor="middle" font-size="16" fill="#cbbd93">DIAL CABINET</text></g>
@@ -90,6 +121,12 @@ kbd{background:#222a3a;border:1px solid #46506a;border-radius:4px;padding:1px 7p
 <!-- rug + cat clue -->
 <g class="hot" data-act="rug"><ellipse cx="640" cy="660" rx="300" ry="42" fill="#6e2f2f"/><ellipse cx="640" cy="660" rx="250" ry="30" fill="none" stroke="#c9a85c" stroke-width="3"/></g>
 <g class="hot" data-act="plant"><path d="M360 625h70l-10-58h-50Z" fill="#8a4a2b"/><g stroke="#3f7d4e" stroke-width="7" fill="none" stroke-linecap="round"><path d="M395 570 C370 520 340 515 325 480M395 570 C395 515 410 500 405 460M395 570 C425 525 455 520 465 485"/></g></g>
+
+<g opacity=".16" fill="#e6c87a"><g class="gear"><circle cx="845" cy="120" r="34" fill="none" stroke="#e6c87a" stroke-width="12" stroke-dasharray="10 8"/><circle cx="845" cy="120" r="9"/></g>
+<g class="gearRev"><circle cx="300" cy="90" r="24" fill="none" stroke="#e6c87a" stroke-width="9" stroke-dasharray="8 7"/><circle cx="300" cy="90" r="6"/></g></g>
+<g fill="#ffe9b0"><circle class="dust" cx="480" cy="300" r="2.2" opacity=".5"/><circle class="dust" cx="700" cy="240" r="1.8" opacity=".4" style="animation-delay:-3s"/><circle class="dust" cx="880" cy="340" r="2.4" opacity=".45" style="animation-delay:-5s"/><circle class="dust" cx="560" cy="420" r="1.6" opacity=".5" style="animation-delay:-2s"/><circle class="dust" cx="1020" cy="220" r="1.8" opacity=".4" style="animation-delay:-7s"/></g>
+<ellipse cx="640" cy="640" rx="560" ry="60" fill="#ffe9b0" opacity=".06" filter="url(#soft)"/>
+<rect width="1280" height="720" fill="url(#vign)" pointer-events="none"/>
 </svg>
 
 <div class="panel" id="padPanel"><div class="card"><h2>🔢 KEYPAD SAFE</h2><p>Four digits. The clockmaker trusted the hour he vanished.<br>Type with keyboard or tap the keys.</p>
